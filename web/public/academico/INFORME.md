@@ -81,13 +81,17 @@ E7 reutiliza las predicciones por fold de las 84 configuraciones E5. Examina 101
 | h7 · Siempre positivo | 0,6857 | 0,8451 | 1,0000 | 0,0000 | 0 |
 | h7 · Persistencia | 0,7347 | 0,7438 | 0,7500 | 0,6818 | 6 |
 
-Frente a E0, E7 reduce de 27 a 12 los falsos negativos en h0 y de 16 a 13 en h7, con más falsos positivos en ambos horizontes. En h7, persistencia detecta 18 de 24 positivos y E7 detecta 11. Persistencia usa el estado registrado en la fecha de referencia, cuya disponibilidad operativa también es incierta. La regla siempre positiva muestra por qué es importante leer F1 y F2 junto con especificidad y matrices de confusión.
+## 5. Conclusiones
 
-## 5. Limitaciones y conclusión
+Frente a E0, E7 reduce de 27 a 12 los falsos negativos en h0 y de 16 a 13 en h7, a cambio de más falsos positivos en ambos horizontes. La regla siempre positiva muestra por qué conviene interpretar F1 y F2 junto con la especificidad y las matrices de confusión.
+
+En h7, la persistencia del estado registrado en la fecha de referencia detecta 18 de 24 positivos. E7 detecta 11. La persistencia obtiene mayor F1 y recall en la evaluación histórica.
+
+## 6. Limitaciones
 
 - La búsqueda de E5 y la selección de E7 reutilizan los mismos folds. Sus métricas de CV describen el desarrollo y pueden ser optimistas. Las restricciones se aplican a la media de CV. El recall histórico cae a 0,6757 y 0,4583.
 - La campaña histórica ya había sido observada durante el proyecto. Su población es pequeña, la cobertura es desigual y se repiten ubicaciones. La transferencia a nuevas campañas o ubicaciones requiere evidencia independiente.
-- La etiqueta corresponde al resultado registrado. Las fechas de muestreo, confirmación y disponibilidad operativa conservan incertidumbre. h7 estima el estado posterior, incluidos los positivos previos.
+- La etiqueta corresponde al resultado registrado. Las fechas de muestreo, confirmación y disponibilidad operativa conservan incertidumbre, también para el estado que usa la regla de persistencia. h7 estima el estado posterior, incluidos los positivos previos.
 - ERA5 es retrospectivo y la humedad relativa aproxima el mojado foliar. Las asociaciones meteorológicas tienen un alcance descriptivo. El diagnóstico de calibración de E6 corresponde a sus candidatos. La utilidad agronómica de una alerta sigue pendiente de evaluación.
 
 ## Bibliografía
