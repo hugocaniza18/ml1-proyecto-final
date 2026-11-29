@@ -16,4 +16,19 @@ Cada fila de una tabla de entrenamiento representa una medición con un horizont
 | `precipitacion_mm` | Precipitación acumulada en la ventana (mm). |
 | `viento_vel_media_10m_ms`, `viento_u_media_10m_ms`, `viento_v_media_10m_ms` | Velocidad media y componentes zonal y meridional medias del viento a 10 m (m/s). |
 
-Solo las diez variables meteorológicas entran en los modelos. La referencia de persistencia utiliza el estado registrado en la fecha de referencia. La disponibilidad operacional de los insumos no está acreditada.
+La tabla base se identifica por `(muestra_id, ventana_dias)`. La pertenencia a los bloques se lee de `particiones.json` por horizonte y `muestra_id`. Las dos ventanas comparten esa pertenencia. `asignaciones.csv` y `resumen_particiones.csv` son salidas derivadas de la reconstrucción base.
+
+## Predictores añadidos en E3 y E4
+
+| Campos | Definición |
+|---|---|
+| `horas_hr_alta`, `horas_temp_favorable`, `horas_favorables` | Conteos horarios con HR ≥ 90 %, temperatura entre 15 y 28 °C y ambas condiciones, respectivamente. |
+| `racha_horas_favorables`, `eventos_favorables` | Máxima racha de horas favorables y cantidad de rachas de al menos seis horas. |
+| `dias_favorables`, `racha_dias_favorables` | Días con seis o más horas favorables acumuladas y máxima racha de esos días. |
+| `rocio_medio`, `depresion_rocio_media` | Punto de rocío medio y diferencia media temperatura–rocío, en °C. |
+| `horas_cerca_saturacion`, `horas_favorables_rocio` | Horas con depresión ≤ 2 °C y horas que además cumplen el intervalo de temperatura favorable. |
+| `temperatura_std`, `humedad_std`, `viento_std`, `amplitud_termica_diaria_media` | Desviaciones estándar poblacionales en °C, % y m/s, y amplitud térmica diaria media en °C. |
+| `dias_lluviosos`, `precipitacion_diaria_max` | Días con al menos 1 mm y máximo acumulado diario en mm. |
+| `tendencia_temperatura`, `tendencia_humedad`, `tendencia_precipitacion`, `tendencia_viento`, `tendencia_favorabilidad` | Resumen de la semana más reciente menos el de la semana anterior. Las unidades respectivas son °C, %, mm, m/s y horas. |
+
+h0 usa las familias base, favorabilidad y rocío. h7 usa las siete variables de favorabilidad. El orden de cada lista se conserva en los resultados. La referencia de persistencia usa `resultado_t`, cuya disponibilidad operacional sigue sin acreditarse. [Predictores finales](../results/e7/predictores.json).

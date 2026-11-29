@@ -3,5 +3,13 @@
 /results/** -text whitespace=cr-at-eol
 /reports/INFORME.md -text whitespace=cr-at-eol
 /data/huellas.json -text whitespace=cr-at-eol
+/data/raw/** text eol=crlf
+/data/interim/** text eol=crlf
+/data/processed/*.csv text eol=crlf
+/data/processed/manifiesto.json text eol=crlf
+/data/processed/particiones.json text eol=crlf
 /data/processed/predictores.json -text whitespace=cr-at-eol
+/scripts/proyecto.json text eol=crlf
+/web/public/academico/INFORME.md text eol=lf
+/web/public/academico/INFORME.html text eol=lf
 *.ipynb text eol=lf
